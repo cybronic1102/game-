@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Valentine Quest 💖</title>
+  <style>
+    body {
+      margin: 0;
+      background: #0f0f1a;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      font-family: Arial, sans-serif;
+    }
+    canvas {
+      background: #1b1b3a;
+      border: 4px solid pink;
+      touch-action: none;
+    }
+  </style>
+</head>
+<body>
+
+<canvas id="game" width="360" height="600"></canvas>
+
+<script>
+const canvas = document.getElementById("game");
+const ctx = canvas.getContext("2d");
+
+let player = { x: 170, y: 500, size: 25 };
+let heart = { x: 160, y: 80, size: 30 };
+let won = false;
+
+canvas.addEventListener("touchstart", move);
+canvas.addEventListener("click", move);
+
+function move(e) {
+  if (won) return;
+  const rect = canvas.getBoundingClientRect();
+  const x = (e.touches ? e.touches[0].clientX : e.clientX) - rect.left;
+  const y = (e.touches ? e.touches[0].clientY : e.clientY) - rect.top;
+  player.x = x - player.size / 2;
+  player.y = y - player.size / 2;
+}
+
+function collision() {
+  return (
+    player.x < heart.x + heart.size &&
+    player.x + player.size > heart.x &&
+    player.y < heart.y + heart.size &&
+    player.y + player.size > heart.y
+  );
+}
+
+function draw() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+  if (!won) {
+    ctx.fillStyle = "pink";
+    ctx.fillRect(player.x, player.y, player.size, player.size);
+
+    ctx.fillStyle = "red";
+    ctx.fillRect(heart.x, heart.y, heart.size, heart.size);
+
+    ctx.fillStyle = "white";
+    ctx.font = "16px Arial";
+    ctx.fillText("Tap to move 💗 Collect the heart", 60, 40);
+
+    if (collision()) won = true;
+  } else {
+    ctx.fillStyle = "white";
+    ctx.font = "26px Arial";
+    ctx.fillText("LEVEL COMPLETE 🎉", 70, 250);
+    ctx.font = "22px Arial";
+    ctx.fillText("Will you be my Valentine? 💖", 40, 310);
+    ctx.font = "18px Arial";
+    ctx.fillText("Tap YES in real life 😉", 85, 360);
+  }
+
+  requestAnimationFrame(draw);
+}
+
+draw();
+</script>
+
+</body>
+</html>
